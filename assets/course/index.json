@@ -1,0 +1,60 @@
+{
+  "parts": [
+    {
+      "id": "A",
+      "file": "A_basic.json",
+      "icon": "🖱️",
+      "title": "第一篇：開機與基本操作",
+      "desc": "開關機、滑鼠、鍵盤快速鍵、開始功能表、工作列、視窗與貼齊"
+    },
+    {
+      "id": "B",
+      "file": "B_files.json",
+      "icon": "📁",
+      "title": "第二篇：檔案總管",
+      "desc": "新增、重新命名、複製、搬移、刪除與還原、搜尋、副檔名、壓縮"
+    },
+    {
+      "id": "C",
+      "file": "C_office.json",
+      "icon": "📝",
+      "title": "第三篇：文書處理",
+      "desc": "記事本、另存新檔、文字複製貼上、粗體置中、列印成 PDF、截圖"
+    },
+    {
+      "id": "D",
+      "file": "D_personal.json",
+      "icon": "🎨",
+      "title": "第四篇：桌面個人化",
+      "desc": "桌布、深色模式、圖示大小、工作列、時區"
+    },
+    {
+      "id": "E",
+      "file": "E_devices.json",
+      "icon": "💾",
+      "title": "第五篇：裝置與硬體",
+      "desc": "USB 隨身碟、顯示設定、投影、滑鼠、藍牙、音量（桌機與筆電）"
+    },
+    {
+      "id": "F",
+      "file": "F_security.json",
+      "icon": "🛡️",
+      "title": "第六篇：安全與維護",
+      "desc": "掃毒、移除威脅、防火牆、Windows Update、磁碟清理、工作管理員"
+    },
+    {
+      "id": "G",
+      "file": "G_network.json",
+      "icon": "🌐",
+      "title": "第七篇：網路與上網",
+      "desc": "Wi-Fi、飛航模式、IP、Edge 搜尋與我的最愛、下載與防詐騙"
+    },
+    {
+      "id": "H",
+      "file": "H_accounts.json",
+      "icon": "👥",
+      "title": "第八篇：帳戶與軟體",
+      "desc": "安裝與解除安裝 App、使用者帳戶、帳戶類型、小算盤"
+    }
+  ]
+}

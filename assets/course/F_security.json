@@ -1,0 +1,661 @@
+{
+ "part": "F",
+ "lessons": [
+  {
+   "id": "F01",
+   "title": "Windows 安全性：快速掃描",
+   "minutes": 20,
+   "source": "Windows11 制霸攻略 第 10 章（主題參考）",
+   "goals": [
+    "認識 Windows 安全性（Microsoft Defender）",
+    "執行快速掃描",
+    "了解快速掃描、完整掃描的差別"
+   ],
+   "explain": [
+    {
+     "h": "內建防毒",
+     "p": "Windows 11 內建「Windows 安全性」（Microsoft Defender），會即時保護電腦，不一定要另外買防毒軟體。從開始功能表就能打開。"
+    },
+    {
+     "h": "快速掃描與完整掃描",
+     "p": "**快速掃描**：檢查最常藏病毒的地方，幾分鐘完成，建議每週做一次。\n**完整掃描**：檢查整顆硬碟，要比較久，懷疑中毒時再做。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "執行{{k.name}}",
+     "prompt": "請打開 **Windows 安全性**，執行一次**{{k.name}}**，等它完成。",
+     "setup": {},
+     "steps": [
+      {
+       "say": "打開 Windows 安全性",
+       "check": {
+        "open": "security"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:start"
+        },
+        {
+         "do": "click",
+         "t": "start:app:security"
+        }
+       ]
+      },
+      {
+       "say": "到「病毒與威脅防護」",
+       "do": "click",
+       "t": "sec:nav:virus",
+       "check": {
+        "page": {
+         "app": "security",
+         "page": "virus"
+        }
+       }
+      },
+      {
+       "say": "執行{{k.name}}並等待完成",
+       "check": {
+        "scan": "clean"
+       },
+       "play": "{{k.play}}"
+      }
+     ],
+     "hints": [
+      "開始功能表找「Windows 安全性」（盾牌）。",
+      "左邊「病毒與威脅防護」。",
+      "{{k.hint}}"
+     ],
+     "params": {
+      "k": [
+       {
+        "name": "快速掃描",
+        "hint": "按「快速掃描」。",
+        "play": [
+         {
+          "do": "click",
+          "t": "sec:quick"
+         }
+        ]
+       },
+       {
+        "name": "完整掃描",
+        "hint": "按「掃描選項」→ 選「完整掃描」→「立即掃描」。",
+        "play": [
+         {
+          "do": "click",
+          "t": "sec:options"
+         },
+         {
+          "do": "click",
+          "t": "sec:opt:full"
+         },
+         {
+          "do": "click",
+          "t": "sec:scan-now"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "Windows 11 內建的防毒叫？",
+     "opts": [
+      "Windows 安全性（Microsoft Defender）",
+      "小算盤",
+      "記事本",
+      "剪取工具"
+     ],
+     "why": ""
+    },
+    {
+     "q": "建議多久做一次快速掃描？",
+     "opts": [
+      "大約每週一次",
+      "十年一次",
+      "永遠不用",
+      "每分鐘一次"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "F02",
+   "title": "掃描可疑檔案並移除威脅",
+   "minutes": 20,
+   "source": "Windows11 制霸攻略 第 10 章 10-1（主題參考）",
+   "goals": [
+    "對單一檔案按右鍵掃描",
+    "發現威脅時「啟動動作」移除",
+    "認識可疑檔案的特徵"
+   ],
+   "explain": [
+    {
+     "h": "可疑檔案",
+     "p": "來路不明的 .exe 程式、名稱寫著「免費」「外掛」「破解」「中獎」的檔案，很可能有病毒。"
+    },
+    {
+     "h": "右鍵掃描",
+     "p": "在檔案上按右鍵 →「使用 Microsoft Defender 掃描」，只檢查這個檔案，幾秒就好。發現威脅時按「啟動動作」，系統會把它移除或隔離。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "掃描並移除「{{f}}」",
+     "prompt": "「下載」裡有一個可疑的「{{f}}」。請**對它按右鍵掃描**，發現威脅後**移除**。（練習用的假病毒，很安全）",
+     "setup": {
+      "files": {
+       "下載/{{f}}": {
+        "text": "",
+        "threat": true
+       }
+      }
+     },
+     "steps": [
+      {
+       "say": "打開「檔案總管」",
+       "check": {
+        "open": "explorer"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:app:explorer"
+        }
+       ]
+      },
+      {
+       "say": "在左邊窗格按「下載」",
+       "do": "click",
+       "t": "ex:nav:下載",
+       "check": {
+        "exPath": "下載"
+       }
+      },
+      {
+       "say": "右鍵 →「使用 Microsoft Defender 掃描」",
+       "check": {
+        "scan": "threat"
+       },
+       "play": [
+        {
+         "do": "rclick",
+         "t": "ex:item:下載/{{f}}"
+        },
+        {
+         "do": "click",
+         "t": "ctx:scan"
+        }
+       ],
+       "wrong": [
+        {
+         "do": "dblclick",
+         "t": "ex:item:下載/{{f}}",
+         "say": "不要直接打開可疑的程式！應該先在它上面按右鍵，用 Microsoft Defender 掃描。"
+        }
+       ]
+      },
+      {
+       "say": "按「啟動動作」移除威脅",
+       "do": "click",
+       "t": "sec:remove",
+       "check": {
+        "threats": 0
+       }
+      }
+     ],
+     "hints": [
+      "先到「下載」資料夾。",
+      "在可疑檔案上按右鍵，選「使用 Microsoft Defender 掃描」。",
+      "發現威脅後按「啟動動作」。"
+     ],
+     "params": {
+      "f": [
+       "免費遊戲外掛.exe",
+       "中獎通知.exe",
+       "破解版小工具.exe"
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "收到來路不明的 .exe 檔，第一步應該？",
+     "opts": [
+      "先用防毒掃描，不要直接打開",
+      "馬上打開",
+      "轉寄給朋友",
+      "改成 .jpg"
+     ],
+     "why": ""
+    },
+    {
+     "q": "Windows 安全性發現威脅時，要按？",
+     "opts": [
+      "啟動動作",
+      "忽略全部",
+      "關掉電腦",
+      "重新命名"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "F03",
+   "title": "防火牆",
+   "minutes": 15,
+   "source": "Windows11 制霸攻略 第 10 章 10-2（主題參考）",
+   "goals": [
+    "知道防火牆的用途",
+    "確認並開啟防火牆"
+   ],
+   "explain": [
+    {
+     "h": "防火牆像大門警衛",
+     "p": "防火牆會擋住網路上沒有經過允許的連線，保護電腦不被入侵。正常情況要保持「開啟」。"
+    },
+    {
+     "h": "在哪裡看？",
+     "p": "Windows 安全性 →「防火牆與網路保護」，三種網路都應該顯示「防火牆已開啟」。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "把關掉的防火牆打開（{{x}}）",
+     "prompt": "Windows 安全性顯示防火牆被關閉了（{{x}}），請把它**重新開啟**。",
+     "setup": {
+      "firewall": false
+     },
+     "steps": [
+      {
+       "say": "打開 Windows 安全性",
+       "check": {
+        "open": "security"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:start"
+        },
+        {
+         "do": "click",
+         "t": "start:app:security"
+        }
+       ]
+      },
+      {
+       "say": "到「防火牆與網路保護」",
+       "do": "click",
+       "t": "sec:nav:firewall",
+       "check": {
+        "page": {
+         "app": "security",
+         "page": "firewall"
+        }
+       }
+      },
+      {
+       "say": "按「開啟」",
+       "do": "click",
+       "t": "sec:fw",
+       "check": {
+        "st": {
+         "firewall": true
+        }
+       }
+      }
+     ],
+     "hints": [
+      "開始 → Windows 安全性。",
+      "左邊「防火牆與網路保護」。",
+      "按「開啟」。"
+     ],
+     "params": {
+      "x": [
+       "安裝遊戲時被關掉",
+       "不知道誰關的"
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "防火牆平常應該保持？",
+     "opts": [
+      "開啟",
+      "關閉",
+      "一天開一次",
+      "隨便"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "F04",
+   "title": "Windows Update 更新",
+   "minutes": 20,
+   "source": "Windows11 制霸攻略 第 10 章 10-4（主題參考）",
+   "goals": [
+    "檢查並安裝更新",
+    "更新後重新啟動",
+    "知道更新的重要性"
+   ],
+   "explain": [
+    {
+     "h": "為什麼要更新？",
+     "p": "更新會修補安全漏洞、修正錯誤、加入新功能。很多病毒就是利用沒更新的漏洞入侵。"
+    },
+    {
+     "h": "更新步驟",
+     "p": "「設定」→「Windows Update」→「檢查更新」→「下載並安裝」→ 完成後「立即重新啟動」。重新啟動前記得先存檔。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "完成 Windows 更新（{{x}}）",
+     "prompt": "請到 Windows Update **檢查更新**、**安裝**，並**重新啟動**完成更新。",
+     "setup": {},
+     "steps": [
+      {
+       "say": "打開「設定」",
+       "check": {
+        "open": "settings"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:start"
+        },
+        {
+         "do": "click",
+         "t": "start:app:settings"
+        }
+       ]
+      },
+      {
+       "say": "到「Windows Update」按「檢查更新」",
+       "check": {
+        "update": "available"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:nav:update"
+        },
+        {
+         "do": "click",
+         "t": "set:upd:check"
+        }
+       ]
+      },
+      {
+       "say": "按「下載並安裝」，等它下載完",
+       "check": {
+        "update": "ready"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:upd:install"
+        }
+       ]
+      },
+      {
+       "say": "按「立即重新啟動」",
+       "check": {
+        "update": "done"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:upd:restart"
+        }
+       ]
+      }
+     ],
+     "hints": [
+      "設定 → 左邊最下面「Windows Update」。",
+      "檢查更新 → 下載並安裝。",
+      "最後「立即重新啟動」。"
+     ],
+     "params": {
+      "x": [
+       "每月例行更新",
+       "安全性修補"
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "Windows 更新最主要的目的是？",
+     "opts": [
+      "修補安全漏洞與錯誤",
+      "讓桌布變漂亮",
+      "刪除檔案",
+      "讓網路變貴"
+     ],
+     "why": ""
+    },
+    {
+     "q": "更新要求重新啟動前，應該先？",
+     "opts": [
+      "儲存正在編輯的檔案",
+      "拔掉網路線",
+      "格式化硬碟",
+      "把亮度調到 0"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "F05",
+   "title": "磁碟清理與儲存空間",
+   "minutes": 15,
+   "source": "Windows11 制霸攻略 第 11 章 11-1（主題參考）",
+   "goals": [
+    "查看硬碟剩下多少空間",
+    "移除暫存檔案釋放空間"
+   ],
+   "explain": [
+    {
+     "h": "空間不夠電腦會變慢",
+     "p": "「本機」可以看到 C: 還剩多少空間；剩下不到 10% 時，電腦可能變慢、無法更新。"
+    },
+    {
+     "h": "移除暫存檔案",
+     "p": "「設定」→「系統」→「儲存體」→「暫存檔案」→「移除檔案」，可以安全地清掉暫存檔、更新的殘留檔。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "移除暫存檔案（{{x}}）",
+     "prompt": "電腦硬碟快滿了（{{x}}），請到「儲存體」**移除暫存檔案**。",
+     "setup": {},
+     "steps": [
+      {
+       "say": "打開「設定」",
+       "check": {
+        "open": "settings"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:start"
+        },
+        {
+         "do": "click",
+         "t": "start:app:settings"
+        }
+       ]
+      },
+      {
+       "say": "到「系統 › 儲存體」",
+       "check": {
+        "page": {
+         "app": "settings",
+         "page": "storage"
+        }
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:nav:system"
+        },
+        {
+         "do": "click",
+         "t": "set:go:storage"
+        }
+       ]
+      },
+      {
+       "say": "「暫存檔案」→「移除檔案」",
+       "check": {
+        "set": {
+         "cleaned": true
+        }
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:cleanup"
+        },
+        {
+         "do": "click",
+         "t": "cl:ok"
+        }
+       ]
+      }
+     ],
+     "hints": [
+      "設定 → 系統 → 儲存體。",
+      "暫存檔案旁邊的「移除檔案」。",
+      "確認視窗再按「移除檔案」。"
+     ],
+     "params": {
+      "x": [
+       "只剩 15%",
+       "跳出空間不足警告"
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "硬碟空間不足時，可以先安全地清理？",
+     "opts": [
+      "暫存檔案",
+      "Windows 資料夾",
+      "所有照片",
+      "系統字型"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "F06",
+   "title": "工作管理員：結束沒有回應的程式",
+   "minutes": 20,
+   "source": "Windows11 制霸攻略 第 11 章（主題參考）",
+   "goals": [
+    "打開工作管理員",
+    "結束「沒有回應」的程式",
+    "看懂 CPU、記憶體使用量"
+   ],
+   "explain": [
+    {
+     "h": "程式當掉了怎麼辦？",
+     "p": "程式卡住、按什麼都沒反應，標題出現「沒有回應」時，可以按 Ctrl＋Shift＋Esc 打開工作管理員，選取那個程式，按「結束工作」。"
+    },
+    {
+     "h": "小心！",
+     "p": "只結束您認得、而且確定當掉的程式。Windows 的系統程式不要亂結束，可能讓電腦不穩定。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "結束當掉的程式（{{x}}）",
+     "prompt": "「影像轉檔小幫手」當掉了，電腦變得很慢（{{x}}）。請用**工作管理員**把它**結束**。",
+     "setup": {
+      "hung": true
+     },
+     "steps": [
+      {
+       "say": "打開工作管理員（Ctrl＋Shift＋Esc）",
+       "check": {
+        "open": "taskmgr"
+       },
+       "play": [
+        {
+         "do": "key",
+         "keys": "ctrl+shift+esc"
+        }
+       ]
+      },
+      {
+       "say": "選取「影像轉檔小幫手（沒有回應）」",
+       "do": "click",
+       "t": "tm:proc:hung"
+      },
+      {
+       "say": "按「結束工作」",
+       "do": "click",
+       "t": "tm:end",
+       "check": {
+        "hung": false
+       }
+      }
+     ],
+     "hints": [
+      "Ctrl＋Shift＋Esc。",
+      "找狀態是「沒有回應」的那一個。",
+      "選取後按「結束工作」。"
+     ],
+     "params": {
+      "x": [
+       "CPU 97%",
+       "滑鼠一直轉圈圈"
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "程式沒有回應、按什麼都沒反應，可以用什麼結束它？",
+     "opts": [
+      "工作管理員的「結束工作」",
+      "資源回收筒",
+      "小算盤",
+      "剪取工具"
+     ],
+     "why": ""
+    },
+    {
+     "q": "在工作管理員裡，哪些程式不要隨便結束？",
+     "opts": [
+      "Windows 系統背景程式",
+      "自己開的記事本",
+      "當掉的程式",
+      "小算盤"
+     ],
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,665 @@
+{
+ "part": "H",
+ "lessons": [
+  {
+   "id": "H01",
+   "title": "從 Microsoft Store 安裝 App",
+   "minutes": 15,
+   "source": "Windows11 制霸攻略 第 4 章 4-4（主題參考）",
+   "goals": [
+    "在 Microsoft Store 搜尋與安裝免費 App",
+    "知道從商店安裝比較安全"
+   ],
+   "explain": [
+    {
+     "h": "Microsoft Store",
+     "p": "Microsoft Store 是 Windows 的官方軟體商店，裡面的 App 都經過檢查，比從不明網站下載安全。按「取得」就會自動安裝，裝好會出現在開始功能表。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "安裝「{{a.n}}」",
+     "prompt": "請從 **Microsoft Store** 安裝「**{{a.n}}**」。",
+     "setup": {},
+     "steps": [
+      {
+       "say": "打開 Microsoft Store",
+       "check": {
+        "open": "store"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:app:store"
+        }
+       ]
+      },
+      {
+       "say": "按「{{a.n}}」的「取得」，等安裝完成",
+       "check": {
+        "app": "{{a.id}}"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "store:get:{{a.id}}"
+        },
+        {
+         "do": "wait",
+         "check": {
+          "app": "{{a.id}}"
+         }
+        }
+       ]
+      }
+     ],
+     "hints": [
+      "工作列上的購物袋圖示是 Microsoft Store。",
+      "找到「{{a.n}}」。",
+      "按「取得」。"
+     ],
+     "params": {
+      "a": [
+       {
+        "id": "ledger",
+        "n": "小柯記帳本"
+       },
+       {
+        "id": "weatherx",
+        "n": "天氣小幫手"
+       },
+       {
+        "id": "cards",
+        "n": "英文單字卡"
+       }
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "哪裡下載軟體比較安全？",
+     "opts": [
+      "Microsoft Store 或軟體的官方網站",
+      "來路不明的分享網站",
+      "陌生人傳來的連結",
+      "彈出的廣告"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "H02",
+   "title": "解除安裝應用程式",
+   "minutes": 15,
+   "source": "Windows11 制霸攻略 第 8 章（主題參考）",
+   "goals": [
+    "從設定解除安裝不用的 App",
+    "從開始功能表右鍵解除安裝"
+   ],
+   "explain": [
+    {
+     "h": "為什麼要解除安裝？",
+     "p": "不用的程式佔空間、有些還會在背景執行讓電腦變慢。直接刪除資料夾是不對的，要用「解除安裝」。"
+    },
+    {
+     "h": "兩種方法",
+     "p": "1.「設定」→「應用程式」→「已安裝的應用程式」→ 找到程式 →「解除安裝」。\n2. 開始功能表在程式上按右鍵 →「解除安裝」。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "解除安裝「{{a.n}}」",
+     "prompt": "「{{a.n}}」已經不用了，請把它**解除安裝**。",
+     "setup": {
+      "apps": [
+       "{{a.id}}"
+      ]
+     },
+     "steps": [
+      {
+       "say": "打開「設定」",
+       "check": {
+        "open": "settings"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:start"
+        },
+        {
+         "do": "click",
+         "t": "start:app:settings"
+        }
+       ]
+      },
+      {
+       "say": "到「應用程式 › 已安裝的應用程式」",
+       "check": {
+        "page": {
+         "app": "settings",
+         "page": "installed"
+        }
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:nav:apps"
+        },
+        {
+         "do": "click",
+         "t": "set:go:installed"
+        }
+       ]
+      },
+      {
+       "say": "按「{{a.n}}」的「解除安裝」並確認",
+       "check": {
+        "noApp": "{{a.id}}"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:uninstall:{{a.id}}"
+        },
+        {
+         "do": "click",
+         "t": "confirm:yes"
+        }
+       ]
+      }
+     ],
+     "hints": [
+      "設定 → 應用程式。",
+      "已安裝的應用程式。",
+      "找到「{{a.n}}」→ 解除安裝 → 確認。"
+     ],
+     "params": {
+      "a": [
+       {
+        "id": "ledger",
+        "n": "小柯記帳本"
+       },
+       {
+        "id": "weatherx",
+        "n": "天氣小幫手"
+       },
+       {
+        "id": "cards",
+        "n": "英文單字卡"
+       }
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "要移除不用的程式，正確的方法是？",
+     "opts": [
+      "用「解除安裝」",
+      "直接刪除它的資料夾",
+      "把捷徑丟到資源回收筒",
+      "關機"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "H03",
+   "title": "新增使用者帳戶",
+   "minutes": 20,
+   "source": "Windows11 制霸攻略 第 7 章 7-1（主題參考）",
+   "goals": [
+    "為家人或同事新增帳戶",
+    "知道每個人用自己的帳戶的好處"
+   ],
+   "explain": [
+    {
+     "h": "一人一個帳戶",
+     "p": "每個帳戶有自己的桌面、文件和設定，互不干擾，也比較安全。新增方式：「設定」→「帳戶」→「其他使用者」→「新增帳戶」。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "幫「{{n}}」新增帳戶",
+     "prompt": "請幫「**{{n}}**」新增一個使用者帳戶，密碼設為「**{{pw}}**」。",
+     "setup": {},
+     "steps": [
+      {
+       "say": "打開「設定」",
+       "check": {
+        "open": "settings"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:start"
+        },
+        {
+         "do": "click",
+         "t": "start:app:settings"
+        }
+       ]
+      },
+      {
+       "say": "到「帳戶 › 其他使用者」",
+       "check": {
+        "page": {
+         "app": "settings",
+         "page": "others"
+        }
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:nav:accounts"
+        },
+        {
+         "do": "click",
+         "t": "set:go:others"
+        }
+       ]
+      },
+      {
+       "say": "「新增帳戶」→ 輸入名稱與密碼 →「下一步」",
+       "check": {
+        "user": "{{n}}"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:user:add"
+        },
+        {
+         "do": "type",
+         "t": "ua:name",
+         "text": "{{n}}"
+        },
+        {
+         "do": "type",
+         "t": "ua:pw",
+         "text": "{{pw}}"
+        },
+        {
+         "do": "click",
+         "t": "ua:ok"
+        }
+       ]
+      }
+     ],
+     "hints": [
+      "設定 → 帳戶。",
+      "其他使用者 → 新增帳戶。",
+      "輸入名稱「{{n}}」和密碼後按下一步。"
+     ],
+     "params": {
+      "n": [
+       "小明",
+       "媽媽",
+       "實習生"
+      ],
+      "pw": [
+       "home1234",
+       "abcd5678"
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "家人共用一台電腦，比較好的做法是？",
+     "opts": [
+      "每個人有自己的帳戶",
+      "大家用同一個帳戶",
+      "不設密碼",
+      "把檔案都放桌面"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "H04",
+   "title": "變更帳戶類型",
+   "minutes": 15,
+   "source": "Windows11 制霸攻略 第 7 章 7-1-2（主題參考）",
+   "goals": [
+    "分辨系統管理員與標準使用者",
+    "變更帳戶類型"
+   ],
+   "explain": [
+    {
+     "h": "兩種帳戶",
+     "p": "**系統管理員**：可以安裝軟體、改所有設定。\n**標準使用者**：一般使用，不能隨便安裝軟體或改重要設定，比較安全，適合小孩與一般使用。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "把「{{n}}」改成{{t}}",
+     "prompt": "請把「**{{n}}**」的帳戶類型改成「**{{t}}**」。",
+     "setup": {
+      "users": [
+       {
+        "name": "學員",
+        "type": "系統管理員",
+        "me": true
+       },
+       {
+        "name": "{{n}}",
+        "type": "標準使用者"
+       }
+      ]
+     },
+     "steps": [
+      {
+       "say": "打開「設定」",
+       "check": {
+        "open": "settings"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:start"
+        },
+        {
+         "do": "click",
+         "t": "start:app:settings"
+        }
+       ]
+      },
+      {
+       "say": "到「帳戶 › 其他使用者」",
+       "check": {
+        "page": {
+         "app": "settings",
+         "page": "others"
+        }
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:nav:accounts"
+        },
+        {
+         "do": "click",
+         "t": "set:go:others"
+        }
+       ]
+      },
+      {
+       "say": "按「{{n}}」的「變更帳戶類型」→ 選「{{t}}」→「確定」",
+       "check": {
+        "user": "{{n}}",
+        "type": "{{t}}"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:user:type:{{n}}"
+        },
+        {
+         "do": "set",
+         "t": "ut:type",
+         "value": "{{t}}"
+        },
+        {
+         "do": "click",
+         "t": "ut:ok"
+        }
+       ]
+      }
+     ],
+     "hints": [
+      "設定 → 帳戶 → 其他使用者。",
+      "在「{{n}}」那一列按「變更帳戶類型」。",
+      "選「{{t}}」→ 確定。"
+     ],
+     "params": {
+      "n": [
+       "阿豪",
+       "小美"
+      ],
+      "t": [
+       "系統管理員"
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "title": "把「{{n}}」降為標準使用者",
+     "prompt": "「{{n}}」常常亂裝軟體，請把他的帳戶改成「**標準使用者**」。",
+     "setup": {
+      "users": [
+       {
+        "name": "學員",
+        "type": "系統管理員",
+        "me": true
+       },
+       {
+        "name": "{{n}}",
+        "type": "系統管理員"
+       }
+      ]
+     },
+     "steps": [
+      {
+       "say": "打開「設定」",
+       "check": {
+        "open": "settings"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:start"
+        },
+        {
+         "do": "click",
+         "t": "start:app:settings"
+        }
+       ]
+      },
+      {
+       "say": "到「帳戶 › 其他使用者」",
+       "check": {
+        "page": {
+         "app": "settings",
+         "page": "others"
+        }
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:nav:accounts"
+        },
+        {
+         "do": "click",
+         "t": "set:go:others"
+        }
+       ]
+      },
+      {
+       "say": "改成「標準使用者」",
+       "check": {
+        "user": "{{n}}",
+        "type": "標準使用者"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:user:type:{{n}}"
+        },
+        {
+         "do": "set",
+         "t": "ut:type",
+         "value": "標準使用者"
+        },
+        {
+         "do": "click",
+         "t": "ut:ok"
+        }
+       ]
+      }
+     ],
+     "hints": [
+      "設定 → 帳戶 → 其他使用者。",
+      "變更帳戶類型。",
+      "選「標準使用者」。"
+     ],
+     "params": {
+      "n": [
+       "小弟",
+       "工讀生"
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "給小孩使用的帳戶，建議設成？",
+     "opts": [
+      "標準使用者",
+      "系統管理員",
+      "不設密碼的管理員",
+      "訪客管理員"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "H05",
+   "title": "小算盤",
+   "minutes": 15,
+   "source": "Windows11 制霸攻略 第 4 章（內建程式）（主題參考）",
+   "goals": [
+    "打開小算盤計算",
+    "會用鍵盤輸入數字與運算"
+   ],
+   "explain": [
+    {
+     "h": "小算盤",
+     "p": "開始功能表的「小算盤」可以做加減乘除。可以用滑鼠按按鈕，也可以用鍵盤的數字鍵輸入，按 Enter 就是「＝」。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "計算 {{a}} {{op.s}} {{b}}",
+     "prompt": "請用**小算盤**算出 **{{a}} {{op.s}} {{b}}**，讓答案顯示在小算盤上。",
+     "setup": {},
+     "steps": [
+      {
+       "say": "打開小算盤",
+       "check": {
+        "open": "calc"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:start"
+        },
+        {
+         "do": "click",
+         "t": "start:app:calc"
+        }
+       ]
+      },
+      {
+       "say": "算出答案",
+       "check": {
+        "calc": "{{ans}}"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "calc:{{a}}"
+        },
+        {
+         "do": "click",
+         "t": "calc:{{op.k}}"
+        },
+        {
+         "do": "click",
+         "t": "calc:{{b}}"
+        },
+        {
+         "do": "click",
+         "t": "calc:="
+        }
+       ]
+      }
+     ],
+     "hints": [
+      "開始功能表就有小算盤。",
+      "依序按數字、運算符號、數字。",
+      "最後按「＝」。"
+     ],
+     "params": {
+      "x": [
+       {
+        "a": 8,
+        "b": 7,
+        "op": {
+         "s": "×",
+         "k": "×"
+        },
+        "ans": "56"
+       },
+       {
+        "a": 9,
+        "b": 4,
+        "op": {
+         "s": "＋",
+         "k": "+"
+        },
+        "ans": "13"
+       },
+       {
+        "a": 6,
+        "b": 9,
+        "op": {
+         "s": "×",
+         "k": "×"
+        },
+        "ans": "54"
+       },
+       {
+        "a": 7,
+        "b": 2,
+        "op": {
+         "s": "−",
+         "k": "−"
+        },
+        "ans": "5"
+       }
+      ]
+     },
+     "alias": {
+      "a": "x.a",
+      "b": "x.b",
+      "op": "x.op",
+      "ans": "x.ans"
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "在小算盤裡，鍵盤的 Enter 代表？",
+     "opts": [
+      "＝（算出答案）",
+      "清除",
+      "關閉",
+      "存檔"
+     ],
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

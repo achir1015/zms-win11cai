@@ -1,0 +1,662 @@
+{
+ "part": "D",
+ "lessons": [
+  {
+   "id": "D01",
+   "title": "變更桌面背景",
+   "minutes": 20,
+   "source": "Windows11 制霸攻略 第 2 章 2-2-1（主題參考）",
+   "goals": [
+    "從「設定 › 個人化 › 背景」換桌布",
+    "把自己的照片設成桌布",
+    "從桌面右鍵進入個人化"
+   ],
+   "explain": [
+    {
+     "h": "個人化",
+     "p": "在桌面空白處按右鍵 →「個人化」，或「設定」→「個人化」，可以換背景、色彩、鎖定畫面。",
+     "show": {
+      "mark": "desk",
+      "setup": {}
+     }
+    },
+    {
+     "h": "用自己的照片",
+     "p": "在照片上按右鍵 →「設定為桌面背景」，或在「相片」程式按「設定為背景」。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "背景換成「{{w.name}}」",
+     "prompt": "請把桌面背景換成「**{{w.name}}**」。",
+     "setup": {},
+     "steps": [
+      {
+       "say": "打開個人化 › 背景",
+       "check": {
+        "page": {
+         "app": "settings",
+         "page": "background"
+        }
+       },
+       "play": [
+        {
+         "do": "rclick",
+         "t": "desk"
+        },
+        {
+         "do": "click",
+         "t": "ctx:personalize"
+        }
+       ]
+      },
+      {
+       "say": "選「{{w.name}}」",
+       "do": "click",
+       "t": "set:wall:{{w.k}}",
+       "check": {
+        "set": {
+         "wallpaper": "{{w.k}}"
+        }
+       }
+      }
+     ],
+     "hints": [
+      "在桌面空白處按右鍵 →「個人化」。",
+      "背景頁面有幾張圖片可以選。",
+      "按「{{w.name}}」。"
+     ],
+     "params": {
+      "w": [
+       {
+        "k": "sunset",
+        "name": "夕陽"
+       },
+       {
+        "k": "forest",
+        "name": "森林"
+       },
+       {
+        "k": "ocean",
+        "name": "海洋"
+       },
+       {
+        "k": "dark",
+        "name": "夜色"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "title": "把「{{p.n}}」設成桌布",
+     "prompt": "請把「圖片」裡的「{{p.n}}」照片設成**桌面背景**。",
+     "setup": {},
+     "steps": [
+      {
+       "say": "打開「檔案總管」",
+       "check": {
+        "open": "explorer"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:app:explorer"
+        }
+       ]
+      },
+      {
+       "say": "在左邊窗格按「圖片」",
+       "do": "click",
+       "t": "ex:nav:圖片",
+       "check": {
+        "exPath": "圖片"
+       }
+      },
+      {
+       "say": "在照片上按右鍵 →「設定為桌面背景」",
+       "check": {
+        "set": {
+         "wallpaper": "{{p.k}}"
+        }
+       },
+       "play": [
+        {
+         "do": "rclick",
+         "t": "ex:item:圖片/{{p.f}}"
+        },
+        {
+         "do": "click",
+         "t": "ctx:wallpaper"
+        }
+       ]
+      }
+     ],
+     "hints": [
+      "先到「圖片」資料夾。",
+      "在照片上按右鍵。",
+      "選「設定為桌面背景」。"
+     ],
+     "params": {
+      "p": [
+       {
+        "f": "日月潭.jpg",
+        "n": "日月潭",
+        "k": "lake"
+       },
+       {
+        "f": "阿里山日出.jpg",
+        "n": "阿里山日出",
+        "k": "sunrise"
+       },
+       {
+        "f": "家人合照.png",
+        "n": "家人合照",
+        "k": "family"
+       }
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "從桌面快速進入背景設定，可以？",
+     "opts": [
+      "在桌面空白處按右鍵 →「個人化」",
+      "按 Delete",
+      "連按兩下工作列",
+      "打開小算盤"
+     ],
+     "why": ""
+    },
+    {
+     "q": "把自己的照片設成桌布，可以在照片上按右鍵選？",
+     "opts": [
+      "設定為桌面背景",
+      "壓縮成 ZIP",
+      "內容",
+      "刪除"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "D02",
+   "title": "深色模式與色彩",
+   "minutes": 15,
+   "source": "Windows11 制霸攻略 第 2 章 2-2-2（主題參考）",
+   "goals": [
+    "切換淺色、深色模式",
+    "知道深色模式的好處"
+   ],
+   "explain": [
+    {
+     "h": "深色模式",
+     "p": "「設定」→「個人化」→「色彩」→「選擇您的模式」，可以選淺色或深色。深色模式晚上使用比較不刺眼，筆電也比較省電。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "切換成{{m.name}}模式",
+     "prompt": "請把 Windows 改成**{{m.name}}模式**。",
+     "setup": {
+      "set": {
+       "theme": "{{m.from}}"
+      }
+     },
+     "steps": [
+      {
+       "say": "打開「設定」",
+       "check": {
+        "open": "settings"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:start"
+        },
+        {
+         "do": "click",
+         "t": "start:app:settings"
+        },
+        {
+         "do": "click",
+         "t": "set:nav:personal"
+        }
+       ]
+      },
+      {
+       "say": "到「個人化 › 色彩」",
+       "check": {
+        "page": {
+         "app": "settings",
+         "page": "colors"
+        }
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:nav:personal"
+        },
+        {
+         "do": "click",
+         "t": "set:go:colors"
+        }
+       ]
+      },
+      {
+       "say": "選「{{m.name}}」",
+       "do": "click",
+       "t": "set:theme:{{m.k}}",
+       "check": {
+        "set": {
+         "theme": "{{m.k}}"
+        }
+       }
+      }
+     ],
+     "hints": [
+      "開始 →「設定」（齒輪）。",
+      "左邊「個人化」→「色彩」。",
+      "「選擇您的模式」選「{{m.name}}」。"
+     ],
+     "params": {
+      "m": [
+       {
+        "k": "dark",
+        "name": "深色",
+        "from": "light"
+       },
+       {
+        "k": "light",
+        "name": "淺色",
+        "from": "dark"
+       }
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "深色模式設定在哪裡？",
+     "opts": [
+      "設定 › 個人化 › 色彩",
+      "設定 › 網路",
+      "檔案總管 › 下載",
+      "工作管理員"
+     ],
+     "why": ""
+    },
+    {
+     "q": "深色模式的好處是？",
+     "opts": [
+      "晚上比較不刺眼，筆電也較省電",
+      "網路變快",
+      "硬碟變大",
+      "可以防毒"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "D03",
+   "title": "桌面圖示大小與排序",
+   "minutes": 15,
+   "source": "Windows11 制霸攻略 第 2 章 2-3（主題參考）",
+   "goals": [
+    "調整桌面圖示大小",
+    "依名稱、大小、日期排序"
+   ],
+   "explain": [
+    {
+     "h": "圖示大小",
+     "p": "桌面空白處按右鍵 →「檢視」→ 大圖示、中圖示、小圖示。眼睛比較吃力可以用大圖示。"
+    },
+    {
+     "h": "排序",
+     "p": "右鍵 →「排序方式」→ 名稱、大小、修改日期，檔案多的時候比較好找。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "圖示改成{{s.name}}",
+     "prompt": "請把桌面圖示改成**{{s.name}}**。",
+     "setup": {
+      "set": {
+       "iconSize": "{{s.from}}"
+      }
+     },
+     "steps": [
+      {
+       "say": "在桌面空白處按右鍵",
+       "do": "rclick",
+       "t": "desk"
+      },
+      {
+       "say": "「檢視」→「{{s.name}}」",
+       "check": {
+        "set": {
+         "iconSize": "{{s.k}}"
+        }
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "ctx:view"
+        },
+        {
+         "do": "click",
+         "t": "ctx:view:{{s.k}}"
+        }
+       ]
+      }
+     ],
+     "hints": [
+      "在桌面空白處按右鍵。",
+      "「檢視」有下一層。",
+      "選「{{s.name}}」。"
+     ],
+     "params": {
+      "s": [
+       {
+        "k": "large",
+        "name": "大圖示",
+        "from": "medium"
+       },
+       {
+        "k": "small",
+        "name": "小圖示",
+        "from": "large"
+       },
+       {
+        "k": "medium",
+        "name": "中圖示",
+        "from": "small"
+       }
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "title": "依「{{o.name}}」排序",
+     "prompt": "請把桌面的排序方式改成「**{{o.name}}**」。",
+     "setup": {},
+     "steps": [
+      {
+       "say": "在桌面空白處按右鍵",
+       "do": "rclick",
+       "t": "desk"
+      },
+      {
+       "say": "「排序方式」→「{{o.name}}」",
+       "check": {
+        "set": {
+         "sortBy": "{{o.k}}"
+        }
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "ctx:sort"
+        },
+        {
+         "do": "click",
+         "t": "ctx:sort:{{o.k}}"
+        }
+       ]
+      }
+     ],
+     "hints": [
+      "右鍵選單第二項是「排序方式」。",
+      "選「{{o.name}}」。",
+      ""
+     ],
+     "params": {
+      "o": [
+       {
+        "k": "size",
+        "name": "大小"
+       },
+       {
+        "k": "date",
+        "name": "修改日期"
+       }
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "桌面圖示大小在右鍵選單的哪裡？",
+     "opts": [
+      "檢視",
+      "新增",
+      "重新整理",
+      "顯示設定"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "D04",
+   "title": "工作列對齊方式",
+   "minutes": 15,
+   "source": "Windows11 制霸攻略 第 2 章 2-1-1（主題參考）",
+   "goals": [
+    "把開始按鈕移到左邊或中間",
+    "認識工作列設定"
+   ],
+   "explain": [
+    {
+     "h": "習慣舊版 Windows？",
+     "p": "Windows 11 的開始按鈕預設在中間。習慣以前放左邊的話：「設定」→「個人化」→「工作列」→「工作列對齊方式」選「靠左」。",
+     "show": {
+      "mark": "tb:start",
+      "setup": {}
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "工作列改成「{{a.name}}」",
+     "prompt": "請把工作列的對齊方式改成「**{{a.name}}**」。",
+     "setup": {
+      "set": {
+       "align": "{{a.from}}"
+      }
+     },
+     "steps": [
+      {
+       "say": "打開「設定」",
+       "check": {
+        "open": "settings"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:start"
+        },
+        {
+         "do": "click",
+         "t": "start:app:settings"
+        }
+       ]
+      },
+      {
+       "say": "到「個人化 › 工作列」",
+       "check": {
+        "page": {
+         "app": "settings",
+         "page": "taskbar"
+        }
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:nav:personal"
+        },
+        {
+         "do": "click",
+         "t": "set:go:taskbar"
+        }
+       ]
+      },
+      {
+       "say": "「工作列對齊方式」選「{{a.name}}」",
+       "do": "set",
+       "t": "set:align",
+       "value": "{{a.name}}",
+       "check": {
+        "set": {
+         "align": "{{a.k}}"
+        }
+       }
+      }
+     ],
+     "hints": [
+      "設定 → 個人化 → 工作列。",
+      "找「工作列對齊方式」。",
+      "下拉選單選「{{a.name}}」。"
+     ],
+     "params": {
+      "a": [
+       {
+        "k": "left",
+        "name": "靠左",
+        "from": "center"
+       },
+       {
+        "k": "center",
+        "name": "置中",
+        "from": "left"
+       }
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "想把開始按鈕放到左邊，要改哪個設定？",
+     "opts": [
+      "工作列對齊方式",
+      "螢幕解析度",
+      "滑鼠速度",
+      "時區"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "D05",
+   "title": "日期、時間與時區",
+   "minutes": 15,
+   "source": "Windows11 制霸攻略 第 5 章 5-2（主題參考）",
+   "goals": [
+    "查看日期與行事曆",
+    "變更時區、自動設定時間"
+   ],
+   "explain": [
+    {
+     "h": "看日期",
+     "p": "按工作列右下角的時間，會打開月曆。",
+     "show": {
+      "mark": "tb:clock",
+      "setup": {}
+     }
+    },
+    {
+     "h": "時區",
+     "p": "出國或時間不對時：「設定」→「時間與語言」→「日期和時間」，可以開關「自動設定時間」、選擇時區。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "時區改成「{{z}}」",
+     "prompt": "您要去出差，請把時區改成「**{{z}}**」。",
+     "setup": {},
+     "steps": [
+      {
+       "say": "打開「設定」",
+       "check": {
+        "open": "settings"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:start"
+        },
+        {
+         "do": "click",
+         "t": "start:app:settings"
+        }
+       ]
+      },
+      {
+       "say": "到「時間與語言 › 日期和時間」",
+       "check": {
+        "page": {
+         "app": "settings",
+         "page": "datetime"
+        }
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:nav:time"
+        },
+        {
+         "do": "click",
+         "t": "set:go:datetime"
+        }
+       ]
+      },
+      {
+       "say": "時區選「{{z}}」",
+       "do": "set",
+       "t": "set:tz",
+       "value": "{{z}}",
+       "check": {
+        "set": {
+         "tz": "{{z}}"
+        }
+       }
+      }
+     ],
+     "hints": [
+      "設定 → 時間與語言。",
+      "日期和時間 → 時區。",
+      "選「{{z}}」。"
+     ],
+     "params": {
+      "z": [
+       "(UTC+09:00) 東京",
+       "(UTC+00:00) 倫敦",
+       "(UTC-08:00) 太平洋時間"
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "按工作列右下角的時間會出現？",
+     "opts": [
+      "月曆",
+      "關機選單",
+      "檔案總管",
+      "音量"
+     ],
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

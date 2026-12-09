@@ -1,0 +1,553 @@
+{
+ "part": "G",
+ "lessons": [
+  {
+   "id": "G01",
+   "title": "連線到 Wi-Fi",
+   "minutes": 20,
+   "source": "Windows11 制霸攻略 第 12 章 12-3（主題參考）",
+   "goals": [
+    "從快速設定選擇 Wi-Fi 網路",
+    "輸入網路密碼連線",
+    "分辨有密碼與開放的網路"
+   ],
+   "explain": [
+    {
+     "h": "連線步驟",
+     "p": "工作列右下角打開快速設定 → Wi-Fi 旁的「›」→ 選網路 →「連線」→ 輸入密碼 →「下一步」。",
+     "show": {
+      "mark": "tb:tray:net",
+      "setup": {}
+     }
+    },
+    {
+     "h": "公共 Wi-Fi 要小心",
+     "p": "咖啡店、車站的開放網路（沒有 🔒）別人也可能看到您的資料，盡量不要在上面登入網路銀行或輸入密碼。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "連線到「{{n.n}}」",
+     "prompt": "請連線到 Wi-Fi「**{{n.n}}**」{{n.desc}}。",
+     "setup": {
+      "wifiNet": null
+     },
+     "steps": [
+      {
+       "say": "打開快速設定",
+       "do": "click",
+       "t": "tb:tray:net",
+       "check": {
+        "ui": {
+         "qs": true
+        }
+       }
+      },
+      {
+       "say": "連線到「{{n.n}}」",
+       "check": {
+        "set": {
+         "wifiNet": "{{n.n}}"
+        }
+       },
+       "play": "{{n.play}}"
+      }
+     ],
+     "hints": [
+      "工作列右下角的網路圖示。",
+      "Wi-Fi 旁邊的「›」可以看網路清單。",
+      "選「{{n.n}}」→ 連線{{n.desc}}。"
+     ],
+     "params": {
+      "n": [
+       {
+        "n": "Home-WiFi",
+        "desc": "，密碼是 12345678",
+        "play": [
+         {
+          "do": "click",
+          "t": "qs:wifi-more"
+         },
+         {
+          "do": "click",
+          "t": "wifi:Home-WiFi"
+         },
+         {
+          "do": "click",
+          "t": "wifi:connect"
+         },
+         {
+          "do": "type",
+          "t": "wifi:pw",
+          "text": "12345678"
+         },
+         {
+          "do": "click",
+          "t": "wifi:next"
+         }
+        ]
+       },
+       {
+        "n": "公司-5G",
+        "desc": "，密碼是 office2026",
+        "play": [
+         {
+          "do": "click",
+          "t": "qs:wifi-more"
+         },
+         {
+          "do": "click",
+          "t": "wifi:公司-5G"
+         },
+         {
+          "do": "click",
+          "t": "wifi:connect"
+         },
+         {
+          "do": "type",
+          "t": "wifi:pw",
+          "text": "office2026"
+         },
+         {
+          "do": "click",
+          "t": "wifi:next"
+         }
+        ]
+       },
+       {
+        "n": "咖啡店-Free",
+        "desc": "（開放網路，不需要密碼）",
+        "play": [
+         {
+          "do": "click",
+          "t": "qs:wifi-more"
+         },
+         {
+          "do": "click",
+          "t": "wifi:咖啡店-Free"
+         },
+         {
+          "do": "click",
+          "t": "wifi:connect"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "Wi-Fi 名稱旁邊有 🔒，代表？",
+     "opts": [
+      "需要密碼才能連線",
+      "網路壞了",
+      "免費無限流量",
+      "有病毒"
+     ],
+     "why": ""
+    },
+    {
+     "q": "在公共開放 Wi-Fi 上，最好避免？",
+     "opts": [
+      "登入網路銀行、輸入重要密碼",
+      "看天氣",
+      "看新聞",
+      "查地圖"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "G02",
+   "title": "飛航模式與查看 IP 位址",
+   "minutes": 15,
+   "source": "Windows11 制霸攻略 第 12 章 12-3-4（主題參考）",
+   "goals": [
+    "開關飛航模式",
+    "在設定中查看 IP 位址"
+   ],
+   "explain": [
+    {
+     "h": "飛航模式",
+     "p": "飛航模式會關掉 Wi-Fi、藍牙等所有無線通訊，搭飛機時使用。忘記關掉的話會上不了網。"
+    },
+    {
+     "h": "IP 位址",
+     "p": "IP 位址像電腦在網路上的門牌號碼，電腦維修人員常會問。「設定」→「網路和網際網路」→「內容」可以看到 IPv4 位址。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "{{m.what}}",
+     "prompt": "請用快速設定**{{m.what}}**。",
+     "setup": {
+      "set": {
+       "airplane": "{{m.from}}"
+      }
+     },
+     "steps": [
+      {
+       "say": "打開快速設定",
+       "do": "click",
+       "t": "tb:tray:net",
+       "check": {
+        "ui": {
+         "qs": true
+        }
+       }
+      },
+      {
+       "say": "按「飛航模式」",
+       "do": "click",
+       "t": "qs:airplane",
+       "check": {
+        "set": {
+         "airplane": "{{m.v}}"
+        }
+       }
+      }
+     ],
+     "hints": [
+      "工作列右下角。",
+      "快速設定裡有 ✈️ 飛航模式。",
+      ""
+     ],
+     "params": {
+      "m": [
+       {
+        "what": "打開飛航模式",
+        "v": true,
+        "from": false
+       },
+       {
+        "what": "關閉飛航模式，恢復上網",
+        "v": false,
+        "from": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "title": "查看這台電腦的 IP 位址（{{x}}）",
+     "prompt": "維修人員問您電腦的 IP 位址（{{x}}）。請到設定裡打開**網路內容**頁面，找到 IPv4 位址。",
+     "setup": {},
+     "steps": [
+      {
+       "say": "打開「設定」",
+       "check": {
+        "open": "settings"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:start"
+        },
+        {
+         "do": "click",
+         "t": "start:app:settings"
+        }
+       ]
+      },
+      {
+       "say": "「網路和網際網路」→「內容」",
+       "check": {
+        "page": {
+         "app": "settings",
+         "page": "netprops"
+        }
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "set:nav:network"
+        },
+        {
+         "do": "click",
+         "t": "set:go:netprops"
+        }
+       ]
+      }
+     ],
+     "hints": [
+      "設定 → 網路和網際網路。",
+      "最下面的「內容」。",
+      "找 IPv4 位址。"
+     ],
+     "params": {
+      "x": [
+       "電話客服",
+       "公司網管"
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "開了飛航模式之後？",
+     "opts": [
+      "Wi-Fi 和藍牙都會關閉",
+      "網路變更快",
+      "電腦會關機",
+      "沒有任何影響"
+     ],
+     "why": ""
+    },
+    {
+     "q": "IP 位址可以想成？",
+     "opts": [
+      "電腦在網路上的門牌號碼",
+      "Wi-Fi 密碼",
+      "電腦的價格",
+      "使用者名稱"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "G03",
+   "title": "Microsoft Edge：搜尋與我的最愛",
+   "minutes": 20,
+   "source": "Windows11 制霸攻略 第 13 章（主題參考）",
+   "goals": [
+    "用瀏覽器搜尋資料",
+    "打開網站、使用上一頁",
+    "把常去的網站加入我的最愛"
+   ],
+   "explain": [
+    {
+     "h": "上網的工具",
+     "p": "Microsoft Edge 是 Windows 11 內建的瀏覽器，在上方網址列輸入網址、或在搜尋方塊輸入想查的關鍵字就能上網。"
+    },
+    {
+     "h": "我的最愛",
+     "p": "常去的網站，按網址列右邊的 ☆ 加入我的最愛，下次在最愛列按一下就到了。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "搜尋「{{q}}」",
+     "prompt": "請打開 **Microsoft Edge**，搜尋「**{{q}}**」。",
+     "setup": {},
+     "steps": [
+      {
+       "say": "打開 Microsoft Edge",
+       "check": {
+        "open": "edge"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:app:edge"
+        }
+       ]
+      },
+      {
+       "say": "搜尋「{{q}}」",
+       "check": {
+        "edge": {
+         "page": "search",
+         "q": "{{q}}"
+        }
+       },
+       "play": [
+        {
+         "do": "type",
+         "t": "edge:q",
+         "text": "{{q}}"
+        },
+        {
+         "do": "click",
+         "t": "edge:search"
+        }
+       ]
+      }
+     ],
+     "hints": [
+      "工作列上藍綠色的地球圖示。",
+      "在搜尋方塊輸入關鍵字。",
+      "按「搜尋」或 Enter。"
+     ],
+     "params": {
+      "q": [
+       "台中天氣",
+       "Windows 11 快速鍵",
+       "附近的郵局"
+      ]
+     }
+    },
+    {
+     "id": "t2",
+     "title": "把「{{s.n}}」加入我的最愛",
+     "prompt": "請在 Edge 打開「**{{s.n}}**」網站，並把它**加入我的最愛**。",
+     "setup": {},
+     "steps": [
+      {
+       "say": "打開 Microsoft Edge",
+       "check": {
+        "open": "edge"
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:app:edge"
+        }
+       ]
+      },
+      {
+       "say": "打開「{{s.n}}」",
+       "do": "click",
+       "t": "edge:go:{{s.u}}",
+       "check": {
+        "edge": {
+         "page": "{{s.u}}"
+        }
+       }
+      },
+      {
+       "say": "按 ☆ 加入我的最愛",
+       "do": "click",
+       "t": "edge:fav",
+       "check": {
+        "fav": "{{s.u}}"
+       }
+      }
+     ],
+     "hints": [
+      "首頁有網站捷徑。",
+      "打開網站後，網址列右邊有 ☆。",
+      "按 ☆ 就加入了。"
+     ],
+     "params": {
+      "s": [
+       {
+        "u": "xiaoke.tw/learn",
+        "n": "小柯電腦教室"
+       },
+       {
+        "u": "weather.xiaoke.tw",
+        "n": "天氣"
+       }
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "把常去的網站存起來，下次一按就到，叫做？",
+     "opts": [
+      "我的最愛",
+      "資源回收筒",
+      "工作檢視",
+      "下載"
+     ],
+     "why": ""
+    }
+   ]
+  },
+  {
+   "id": "G04",
+   "title": "下載檔案與辨識詐騙網站",
+   "minutes": 20,
+   "source": "Windows11 制霸攻略 第 13 章（主題參考）",
+   "goals": [
+    "從可信的網站下載檔案",
+    "到「下載」資料夾找到下載的檔案",
+    "辨識要求下載程式、索取個資的詐騙網站"
+   ],
+   "explain": [
+    {
+     "h": "下載的檔案在哪？",
+     "p": "下載完成後，Edge 右上角的 ⬇ 會列出檔案；檔案都存在「下載」資料夾。"
+    },
+    {
+     "h": "詐騙網站的特徵",
+     "p": "「恭喜中獎」「免費送 iPhone」「點我領獎」、要求下載 .exe 程式、要求輸入信用卡或身分證號碼——這些都是詐騙！直接關掉網頁，不要下載。"
+    }
+   ],
+   "exercises": [
+    {
+     "id": "t1",
+     "title": "下載「{{f}}」",
+     "prompt": "請到「範例下載中心」下載「**{{f}}**」，並確認它出現在「下載」資料夾。",
+     "setup": {},
+     "steps": [
+      {
+       "say": "打開 Edge，到「範例下載中心」",
+       "check": {
+        "edge": {
+         "page": "xiaoke.tw/download"
+        }
+       },
+       "play": [
+        {
+         "do": "click",
+         "t": "tb:app:edge"
+        },
+        {
+         "do": "click",
+         "t": "edge:go:xiaoke.tw/download"
+        }
+       ]
+      },
+      {
+       "say": "按「{{f}}」的「下載」",
+       "do": "click",
+       "t": "edge:get:{{f}}",
+       "check": {
+        "exists": "下載/{{f}}"
+       },
+       "wrong": [
+        {
+         "do": "click",
+         "t": "edge:get:領獎程式.exe",
+         "say": "那是詐騙網站的程式！題目要的是範例下載中心的檔案。"
+        }
+       ]
+      }
+     ],
+     "hints": [
+      "Edge 首頁有「範例下載中心」捷徑。",
+      "找到「{{f}}」那一列。",
+      "按「下載」。"
+     ],
+     "params": {
+      "f": [
+       "範例文件.pdf",
+       "練習照片.zip",
+       "桌布_海洋.jpg"
+      ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "q": "網頁跳出「恭喜您中獎，請下載領獎程式並輸入信用卡號」，應該？",
+     "opts": [
+      "直接關掉網頁，不要下載",
+      "趕快下載",
+      "輸入信用卡號",
+      "分享給朋友"
+     ],
+     "why": ""
+    },
+    {
+     "q": "從網路下載的檔案預設存在？",
+     "opts": [
+      "下載資料夾",
+      "桌面",
+      "音樂",
+      "Windows 資料夾"
+     ],
+     "why": ""
+    }
+   ]
+  }
+ ]
+}
