@@ -26,6 +26,7 @@ const CORE = [
   'js/ai.js',
   'js/chart.js',
   'js/app.js',
+  'js/powericon.js',
   'js/pages/home.js',
   'js/pages/catalog.js',
   'js/pages/classroom.js',
