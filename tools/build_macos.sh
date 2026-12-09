@@ -35,8 +35,7 @@ $PY -m PyInstaller main.py --noconfirm --clean --onedir --windowed --name "$APPI
   --add-data build/site:site \
   --exclude-module tkinter --exclude-module test --exclude-module PIL \
   --hidden-import pymysql --hidden-import certifi \
-  --collect-all webview --collect-all anthropic \
-  $($PY -c "import sys; sys.path.insert(0, 'tools'); import build_windows as b; print(' '.join('--hidden-import ' + m for m in b.USER_MODULES))")
+  --collect-all webview --collect-all anthropic
 
 APP=dist-mac/$APPID.app
 [ -d "$APP" ] || { echo "找不到 $APP"; ls dist-mac; exit 1; }
